@@ -1,0 +1,285 @@
+{
+  "info": {
+    "name": "Onebox Email Aggregator",
+    "description": "Complete API collection for Onebox Email Aggregator",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/health",
+          "host": ["{{base_url}}"],
+          "path": ["health"]
+        },
+        "description": "Check if the server is running and Elasticsearch is healthy"
+      }
+    },
+    {
+      "name": "Accounts",
+      "item": [
+        {
+          "name": "Add IMAP Account",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"label\": \"Gmail Test\",\n  \"host\": \"imap.gmail.com\",\n  \"port\": 993,\n  \"secure\": true,\n  \"user\": \"your-email@gmail.com\",\n  \"password\": \"your-app-password\",\n  \"folders\": [\"INBOX\"]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/accounts",
+              "host": ["{{base_url}}"],
+              "path": ["api", "accounts"]
+            },
+            "description": "Add a new IMAP account. For Gmail, use an app password."
+          }
+        },
+        {
+          "name": "List Accounts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/accounts",
+              "host": ["{{base_url}}"],
+              "path": ["api", "accounts"]
+            },
+            "description": "List all configured IMAP accounts"
+          }
+        },
+        {
+          "name": "Delete Account",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/accounts/{{account_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "accounts", "{{account_id}}"]
+            },
+            "description": "Delete an IMAP account by ID"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Emails",
+      "item": [
+        {
+          "name": "Search All Emails",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/emails?page=1&size=20",
+              "host": ["{{base_url}}"],
+              "path": ["api", "emails"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                }
+              ]
+            },
+            "description": "Get all emails with pagination"
+          }
+        },
+        {
+          "name": "Search Emails by Query",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/emails?q=meeting&page=1&size=20",
+              "host": ["{{base_url}}"],
+              "path": ["api", "emails"],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "meeting"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                }
+              ]
+            },
+            "description": "Full-text search across email subject and body"
+          }
+        },
+        {
+          "name": "Filter by Account",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/emails?account={{account_id}}&page=1&size=20",
+              "host": ["{{base_url}}"],
+              "path": ["api", "emails"],
+              "query": [
+                {
+                  "key": "account",
+                  "value": "{{account_id}}"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                }
+              ]
+            },
+            "description": "Filter emails by account ID"
+          }
+        },
+        {
+          "name": "Filter by Label",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/emails?label=Interested&page=1&size=20",
+              "host": ["{{base_url}}"],
+              "path": ["api", "emails"],
+              "query": [
+                {
+                  "key": "label",
+                  "value": "Interested"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                }
+              ]
+            },
+            "description": "Filter emails by AI-assigned label"
+          }
+        },
+        {
+          "name": "Get Email by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/emails/{{email_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "emails", "{{email_id}}"]
+            },
+            "description": "Get full email details by ID"
+          }
+        },
+        {
+          "name": "Set Email Label",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"label\": \"Interested\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/emails/{{email_id}}/label",
+              "host": ["{{base_url}}"],
+              "path": ["api", "emails", "{{email_id}}", "label"]
+            },
+            "description": "Manually override AI-assigned label. Valid labels: Interested, Meeting Booked, Not Interested, Spam, Out of Office"
+          }
+        },
+        {
+          "name": "Inject Test Email (Dev Only)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accountId\": \"{{account_id}}\",\n  \"folder\": \"INBOX\",\n  \"from\": \"prospect@company.com\",\n  \"to\": [\"sales@ourcompany.com\"],\n  \"subject\": \"Interested in your product\",\n  \"bodyText\": \"Hi, I would love to schedule a demo of your email aggregation platform. When would be a good time?\",\n  \"date\": \"2025-11-15T10:00:00Z\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/emails/test/inject",
+              "host": ["{{base_url}}"],
+              "path": ["api", "emails", "test", "inject"]
+            },
+            "description": "Inject a test email for demonstration (development only)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "RAG / Suggested Replies",
+      "item": [
+        {
+          "name": "Get Suggested Reply",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "{{base_url}}/api/rag/{{email_id}}/suggest",
+              "host": ["{{base_url}}"],
+              "path": ["api", "rag", "{{email_id}}", "suggest"]
+            },
+            "description": "Generate AI-powered suggested reply using RAG (Retrieval Augmented Generation)"
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3001",
+      "type": "string"
+    },
+    {
+      "key": "account_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "email_id",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}
